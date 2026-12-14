@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 935: powerful parts of consecutive products"
+  description: >-
+    Lean 4 proofs of all three parts of Erdős Problem 935.  For the product
+    M = n(n+1)...(n+l), the powerful part Q_2(M) is eventually below
+    n^(2+epsilon), exceeds every constant multiple of n^2 infinitely often
+    when l >= 2, and is o(n^(l+1)).  Parts (i) and (iii) use OpenAI's proved
+    abc theorem.  Part (ii) uses a Pell-equation construction.
+  authors:
+    - "Steven Kearney"
+  responsible_maintainers:
+    - "Steven Kearney <steven@khimba.ai>"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 935"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+      - name: "Thomas Bloom"
+        role: "editor of the Erdős Problems database"
+    id: "https://www.erdosproblems.com/935"
+    type: "web post"
+    relationship: "formalizes"
+    note: >-
+      Source of the three problem statements.  The submitted Lean target types
+      were checked separately by definitional equality against Formal
+      Conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+    author_endorsement: "not-contacted"
+
+  - title: "Finite sets of binary forms"
+    authors:
+      - "Paulo Ribenboim"
+    type: "article"
+    location: "Publ. Math. Debrecen 68 (2006), Lemma 4.2"
+    relationship: "adapts"
+    note: >-
+      Literature source for the fixed-shift radical estimate in the
+      Granville-Langevin approach used for part (i).  The polynomial covering
+      construction and its Lean proof were developed separately.
+    author_endorsement: "not-contacted"
+
+  - title: "The abc conjecture - December 11, 2026"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026"
+    type: "article and formal proof"
+    location: "Theorem D and the Lean constant-form abc theorem"
+    relationship: "adapts"
+    note: >-
+      The project includes and imports the pinned Lean proof of abc.  Parts (i)
+      and (iii) specialize its constant-form theorem.  OpenAI describes the
+      mathematical manuscripts as outputs of an unnamed internal model.
+    license: "Apache-2.0 (Lean sources)"
+    author_endorsement: "not-contacted"
+
+  - title: "A Lean proof of Erdős Problem 935, part (ii)"
+    authors:
+      - "Daniel Veljjanoski"
+    id: "https://github.com/veljjanoski/formal-conjectures-proofs/tree/03e17cd05ef4d72abf00c889294efcfe9feb0d5f"
+    type: "formal proof development"
+    relationship: "adapts"
+    note: >-
+      Source of the Pell-equation proof of part (ii), adapted to the local
+      definition of the powerful part.  The Erdős Problems page credits van
+      Doorn and Aletheia for the underlying Pell construction.
+    license: "MIT"
+    author_endorsement: "not-contacted"
+
+  - title: "Left to Solve arguments for Erdős Problem 935, part (iii)"
+    contributors:
+      - name: "Oceanswave"
+        role: "Lean proof contributor"
+      - name: "tox5tox5"
+        role: "Lean proof contributor"
+    id: "https://github.com/lefttosolve2/open-math-agents/tree/e123e2b36501ac044cc3c7a538c70b62c26bad82"
+    type: "formal proof development"
+    relationship: "adapts"
+    note: >-
+      Source of the reduction and elementary arguments used to derive part
+      (iii) from abc, adapted for this standalone project.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/935.lean"
+    relationship: "adapts"
+    note: "Pinned source of the three target statements and the definition of Q_2."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057"
+    relationship: "independent"
+    note: >-
+      Max Guillabert's earlier conditional formalization of the implications
+      from abc for parts (i) and (iii).  No priority claim is made here.
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "Pinned source of the proved abc theorem imported by the solution."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A25"
+    - "11D75"
+
+status:
+  scope: >-
+    All three questions in Erdős Problem 935.  Parts (i) and (iii) are
+    unconditional consequences of the included, pinned proof of abc.  Part
+    (ii) is an unconditional Pell-equation argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos935.erdos_935.parts.i"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos935.erdos_935.parts.ii"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos935.erdos_935.parts.iii"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "OpenAI Codex (model version not recorded)"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex worked in a local Lean project with pinned Mathlib and OpenAI
+        proof sources.  Lake builds, statement-comparison checks, source-hash
+        checks and axiom audits were used during development.
+      prompting_notes: >-
+        Steven Kearney directed the choice of problem, proof integration,
+        verification and release.  Codex developed and checked the part (i)
+        derivation and integrated the credited proofs of parts (ii) and (iii)
+        through an interactive agent workflow.  Complete prompt transcripts
+        are not included in the repository.
+      cost:
+        hardware: "API-backed model use and a local Apple Silicon Mac"
+  notes: >-
+    The available development record does not establish a reliable wall-time
+    or monetary-cost total, so neither is reported.
+
+fidelity:
+  divergences: >-
+    The three target types match the pinned Formal Conjectures declarations by
+    definitional equality in a separate comparison.  The proof of part (i)
+    packages the polynomial-covering argument into reusable intermediate
+    lemmas.  Part (ii) adapts the cited Pell proof to the local Q_2 definition.
+    Part (iii) packages credited Left to Solve arguments with the proved abc
+    theorem.  The exposition and intermediate lemmas are not claimed to match
+    the informal sources line by line.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The original Lean 4.34.1 build checked all three declarations, and its
+    axiom audit reported only propext, Classical.choice and Quot.sound.  The
+    Palomar process independently rebuilds and compares the submitted port.
+
+alignment:
+  namespace: "Erdos935.erdos_935.parts"
+  statements:
+    - source: "Erdős 935(i): Q_2(n...(n+l)) < n^(2+epsilon) eventually"
+      lean: "Erdos935.erdos_935.parts.i"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős 935(ii): Q_2(n...(n+l))/n^2 is unbounded infinitely often"
+      lean: "Erdos935.erdos_935.parts.ii"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős 935(iii): Q_2(n...(n+l))/n^(l+1) tends to zero"
+      lean: "Erdos935.erdos_935.parts.iii"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Steven Kearney used OpenAI Codex to develop, integrate and check this
+  formalization.  OpenAI's pinned abc development supplies the theorem used in
+  parts (i) and (iii).  Part (ii) adapts Daniel Veljjanoski's MIT-licensed Lean
+  proof.  The part (iii) argument adapts credited Left to Solve contributions.
+  The target statements come from Formal Conjectures.  Lean, Mathlib and all
+  cited source authors and contributors retain their respective credits.
