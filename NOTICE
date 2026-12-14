@@ -30,6 +30,7 @@ Proofs and other files merged before 29 November 2026 were submitted without an 
 published here under the same terms as above; any author who disagrees can ask for their file to be removed by
 opening an issue.
 The 4.35.0-rc2 port modifies the finite generation arguments in Arith/Place/Defs.lean and Schanuel/TensorHeight/{FiniteGeneration,Weights}.lean under OAI/NumberTheory/Transcendence.
+Arith/Place/Value.lean now uses WithZero.log_exp explicitly in toNNReal_exp.
 
 The Pell argument in Solution.lean is adapted under the following licence.
 
